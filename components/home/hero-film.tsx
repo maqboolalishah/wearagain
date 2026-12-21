@@ -123,8 +123,8 @@ export function FilmBackdrop() {
 export function FilmToggle({ className = "" }: { className?: string }) {
   const { paused, toggle } = useFilm();
   return (
-    <button type="button" onClick={toggle} className={`group/film flex items-center gap-4 text-white ${className}`}>
-      <span className="grid size-12 place-items-center rounded-full border-[1.5px] border-white/85 transition-colors duration-500 ease-calm group-hover/film:bg-white group-hover/film:text-ink md:size-14">
+    <button type="button" onClick={toggle} className={`group/film flex items-center gap-4 text-ember ${className}`}>
+      <span className="grid size-12 place-items-center rounded-full border-[1.5px] border-ember transition-colors duration-500 ease-calm group-hover/film:bg-ember group-hover/film:text-white md:size-14">
         {paused ? <Play className="ml-0.5 size-4 fill-current md:size-[1.125rem]" strokeWidth={0} /> : <Pause className="size-4 fill-current md:size-[1.125rem]" strokeWidth={0} />}
       </span>
       <span className="display-wide text-[0.8125rem] tracking-[0.04em] md:text-[0.9375rem]">{paused ? "Play film" : "Pause film"}</span>

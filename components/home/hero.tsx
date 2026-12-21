@@ -1,11 +1,11 @@
 import { ArrowUpRight, MessageCircle, User } from "lucide-react";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { BagButton } from "@/components/store/bag-button";
 import { Logo } from "@/components/store/logo";
 import { MobileMenu } from "@/components/store/mobile-menu";
 import { navLinks } from "@/components/store/nav-links";
 import { FilmBackdrop, FilmIndicator, FilmProvider, FilmToggle } from "./hero-film";
+import { InvertedCorner, Shoulder, shoulderBottom, shoulderTop } from "./notch";
 
 /*
   The home hero: a rounded film frame with two cream "notches" cut into it, one top right
@@ -17,25 +17,6 @@ import { FilmBackdrop, FilmIndicator, FilmProvider, FilmToggle } from "./hero-fi
     --tab   top notch height             --tab2   bottom notch height
     --pad   inner padding for content laid over the film
 */
-
-const cream = "var(--color-cream)";
-// An S-curve from the frame edge into the notch; the cream side is filled.
-const shoulderTop = "M0 0C50 0 50 100 100 100L100 0Z"; // sits left of the top notch
-const shoulderBottom = "M0 0C50 0 50 100 100 100L0 100Z"; // sits right of the bottom notch
-
-function Shoulder({ path, className }: { path: string; className: string }) {
-  return (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden className={`absolute h-full w-[var(--sh)] ${className}`}>
-      <path d={path} fill={cream} />
-    </svg>
-  );
-}
-
-// Cream square with a quarter circle cut out of it: rounds the film where it meets a notch.
-function InvertedCorner({ at, className }: { at: string; className: string }) {
-  const style: CSSProperties = { background: `radial-gradient(circle at ${at}, transparent calc(var(--r) - 0.5px), ${cream} var(--r))` };
-  return <span aria-hidden className={`absolute h-[calc(var(--r)+1px)] w-[var(--r)] ${className}`} style={style} />;
-}
 
 const circle =
   "relative size-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors duration-500 ease-calm hover:border-ink hover:bg-ink hover:text-cream md:size-14";
