@@ -1,9 +1,10 @@
 import { HandHeart, PackageCheck, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { Reveal } from "@/components/reveal";
+import { StepCarousel, StepRing } from "./step-carousel";
 
 // "How it works", in the hero's language: on the page's own cream ground,
-// wide uppercase type, and three photo cards. Swipeable on phones, a row of three on wider screens.
+// wide uppercase type, and three photo cards. On phones they swipe and move on by themselves (see StepCarousel); a row of three on wider screens.
 
 const steps = [
   {
@@ -53,19 +54,19 @@ export function HowItWorks() {
             </p>
           </Reveal>
 
-          <ol
-            aria-label="Steps"
-            className="-mx-[var(--pad)] mt-10 flex snap-x snap-mandatory scroll-px-[var(--pad)] gap-3 overflow-x-auto px-[var(--pad)] pb-1 [scrollbar-width:none] md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
+          <StepCarousel
+            label="Steps"
+            className="-mx-[var(--pad)] mt-10 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
           >
             {steps.map((s, i) => (
-              <li key={s.title} className="w-[84%] shrink-0 snap-start sm:w-[60%] md:w-auto">
+              <li key={s.title} className="w-full shrink-0 snap-start snap-always md:w-auto">
                 <Reveal delay={i * 0.12} className="h-full">
-                  <article className="group relative isolate flex aspect-[4/5] h-full flex-col justify-between overflow-hidden p-5 text-white outline outline-1 -outline-offset-1 outline-transparent transition-[outline-color] duration-700 ease-calm hover:outline-ember sm:p-6 md:aspect-[3/4] lg:p-7">
+                  <article className="group relative isolate flex aspect-[3/4] h-full flex-col justify-between overflow-hidden p-5 text-white outline outline-1 -outline-offset-1 outline-transparent transition-[outline-color] duration-700 ease-calm hover:outline-ember sm:p-6 lg:p-7">
                     <Image
                       src={s.image}
                       alt={s.alt}
                       fill
-                      sizes="(min-width: 768px) 33vw, 84vw"
+                      sizes="(min-width: 768px) 33vw, 100vw"
                       className="-z-20 object-cover saturate-[0.85] transition-transform duration-[1600ms] ease-calm group-hover:scale-[1.06]"
                     />
                     <div
@@ -80,9 +81,11 @@ export function HowItWorks() {
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="grid size-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-colors duration-700 ease-calm group-hover:border-ember group-hover:bg-ember md:size-12">
-                        <s.icon className="size-5" strokeWidth={1.25} />
-                      </span>
+                      <StepRing index={i}>
+                        <span className="grid size-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-colors duration-700 ease-calm group-hover:border-ember group-hover:bg-ember md:size-12">
+                          <s.icon className="size-5" strokeWidth={1.25} />
+                        </span>
+                      </StepRing>
                     </div>
 
                     <div>
@@ -104,10 +107,7 @@ export function HowItWorks() {
                 </Reveal>
               </li>
             ))}
-          </ol>
-          <p aria-hidden className="mt-4 flex items-center gap-3 text-[0.6875rem] uppercase tracking-[0.22em] text-ink-soft md:hidden">
-            Swipe <span className="h-px w-10 bg-line-strong" /> 01 – 03
-          </p>
+          </StepCarousel>
         </div>
       </div>
     </section>

@@ -82,6 +82,12 @@
   animation: shimmer 1.6s ease-in-out infinite;
 }
 
+/* The "How it works" loader on phones: the ring around a card's icon fills while that card is on show. */
+@keyframes ring-fill {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
 @keyframes shimmer {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.55; }
