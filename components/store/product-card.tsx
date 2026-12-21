@@ -70,23 +70,27 @@ export function ProductCard({ item, priority = false }: { item: ShopItem; priori
     <div
       ref={focusRef}
       data-active={active || undefined}
-      className="group relative outline outline-transparent outline-offset-0 transition-[outline-offset,outline-color] duration-500 ease-calm hover:outline-offset-2 hover:outline-ember has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ember data-[active]:outline-offset-2 data-[active]:outline-ember"
+      className="group relative outline outline-transparent outline-offset-0 transition-[outline-offset,outline-color] duration-1000 ease-calm hover:outline-offset-2 hover:outline-ember has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ember data-[active]:outline-offset-2 data-[active]:outline-ember"
     >
       <Link href={`/shop/${p.slug}`} className="block [perspective:1000px] focus-visible:outline-none">
         <div
           {...tilt}
           className="relative aspect-[4/5] overflow-hidden bg-paper outline outline-line transition-transform duration-500 ease-calm [transform:rotateX(var(--rx,0))_rotateY(var(--ry,0))]"
         >
-          <ProductImage
-            src={p.images[0]?.src}
-            alt={p.images[0]?.alt ?? `${p.brand} ${p.model}`}
-            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
-            priority={priority}
-            className="transition-transform duration-700 ease-calm group-hover:scale-[1.03]"
-          />
+          {/* At rest the photo sits 2rem in from the top and sides (flush at the bottom).
+              When the card is framed (hover, keyboard focus, or in focus on phones) it grows to fill the box. */}
+          <div className="absolute inset-x-8 bottom-0 top-8 overflow-hidden transition-[inset] duration-1000 ease-calm motion-reduce:transition-none group-hover:inset-0 group-has-[a:focus-visible]:inset-0 group-data-[active]:inset-0">
+            <ProductImage
+              src={p.images[0]?.src}
+              alt={p.images[0]?.alt ?? `${p.brand} ${p.model}`}
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+              priority={priority}
+              className="transition-transform duration-1200 ease-calm group-hover:scale-[1.03]"
+            />
+          </div>
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-1000 group-hover:opacity-100"
             style={{ background: "radial-gradient(circle at var(--sx,50%) var(--sy,50%), rgb(255 255 255 / 0.45), transparent 45%)" }}
           />
           <div className="absolute left-3 top-3 flex gap-2">
