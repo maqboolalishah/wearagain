@@ -13,12 +13,12 @@ const more = [
   { href: "/account", label: "Account" },
 ];
 
-export function MobileMenu({ isAdmin }: { isAdmin: boolean }) {
+export function MobileMenu({ isAdmin, buttonClassName = "-ml-2 p-2 md:hidden" }: { isAdmin: boolean; buttonClassName?: string }) {
   const [open, setOpen] = useState(false);
   const links = isAdmin ? [...more, { href: "/admin", label: "Admin" }] : more;
   return (
     <>
-      <button type="button" className="-ml-2 p-2 md:hidden" aria-label="Open menu" onClick={() => setOpen(true)}>
+      <button type="button" className={buttonClassName} aria-label="Open menu" onClick={() => setOpen(true)}>
         <Menu className="size-5" strokeWidth={1.25} />
       </button>
       <Drawer open={open} onClose={() => setOpen(false)} title="Menu">

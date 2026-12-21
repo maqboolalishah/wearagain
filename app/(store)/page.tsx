@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeHero } from "@/components/home/hero";
 import { AuctionCard } from "@/components/auction/auction-card";
 import { ProductImage } from "@/components/product-image";
 import { Reveal } from "@/components/reveal";
@@ -6,11 +7,7 @@ import { EmptyState } from "@/components/store/empty-state";
 import { NewsletterForm } from "@/components/store/newsletter-form";
 import { ProductCard } from "@/components/store/product-card";
 import { SectionHeading } from "@/components/store/section-heading";
-import { Swoosh } from "@/components/store/swoosh";
-import { HeroStage } from "@/components/three/hero-stage";
-import { buttonClass } from "@/components/ui/button";
 import { auctionPhase } from "@/lib/auction";
-import { brand } from "@/lib/brand";
 import { config } from "@/lib/config";
 import { data } from "@/lib/data";
 
@@ -21,7 +18,12 @@ const steps = [
 ];
 
 export default async function HomePage() {
-  const [auctions, products] = await Promise.all([data.listAuctions(), data.listProducts({ type: "buy_now" })]);
+  const [auctions, products, settings, viewer] = await Promise.all([
+    data.listAuctions(),
+    data.listProducts({ type: "buy_now" }),
+    data.getSettings(),
+    data.getViewer(),
+  ]);
   const vault = auctions
     .filter((a) => ["live", "upcoming"].includes(auctionPhase(a)))
     .sort((a, b) => Date.parse(a.endsAt) - Date.parse(b.endsAt))
@@ -31,42 +33,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-clip bg-paper md:h-[140vh]">
-        <div className="container-wide grid items-center gap-6 pb-14 pt-10 md:sticky md:top-[4.5rem] md:h-[calc(100dvh-4.5rem)] md:grid-cols-[1fr_1.1fr] md:py-0">
-          <div className="order-2 md:order-1 md:self-start md:pt-16 lg:pt-20">
-            <p className="label text-ember">Thrift · Checked · From Rs 4,000</p>
-            <h1 className="mt-5 text-[2.05rem] leading-[1.04] min-[375px]:text-[2.4rem] md:text-5xl lg:text-[4rem]">
-              Shoes with a past.
-              <br />
-              <span className="whitespace-nowrap font-classic text-[1.2em] font-medium italic tracking-normal text-ink-soft">
-                Pairs{" "}
-                <span className="relative inline-block">
-                  with a future
-                  <Swoosh className="absolute inset-x-0 -bottom-[0.22em] h-[0.3em]" />
-                </span>
-                .
-              </span>
-            </h1>
-            <p className="mt-8 max-w-md text-base leading-relaxed text-ink-soft">
-              Pre-owned shoes worth wearing again, starting from Rs 4,000. Everyday classics and good runners, each one checked by hand,
-              cleaned and described honestly.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              {config.auctionsEnabled ? (
-                <Link href="/auctions" className={buttonClass("primary", "lg")}>
-                  Enter the Vault
-                </Link>
-              ) : null}
-              <Link href="/shop" className={buttonClass(config.auctionsEnabled ? "secondary" : "primary", "lg")}>
-                Shop the collection
-              </Link>
-            </div>
-          </div>
-          <div className="order-1 mx-auto w-full max-w-[640px] md:order-2">
-            <HeroStage modelUrl={brand.heroModel} logoUrl={brand.logo} />
-          </div>
-        </div>
-      </section>
+      <HomeHero signedIn={Boolean(viewer)} isAdmin={viewer?.role === "admin"} whatsapp={settings.whatsapp} belowBar={Boolean(settings.announcement)} />
 
       {config.auctionsEnabled ? (
       <section className="container-wide py-20 md:py-28" aria-label="The Vault">

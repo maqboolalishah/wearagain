@@ -1,3 +1,4 @@
+import { BagDrawer } from "@/components/store/bag-button";
 import { DemoTag } from "@/components/store/demo-tag";
 import { Footer } from "@/components/store/footer";
 import { Header } from "@/components/store/header";
@@ -19,6 +20,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <Footer settings={settings} />
+      <BagDrawer />
       {isDemo ? <DemoTag /> : null}
     </>
   );

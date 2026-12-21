@@ -1,6 +1,7 @@
 import { User } from "lucide-react";
 import Link from "next/link";
 import { BagButton } from "./bag-button";
+import { HeaderShell } from "./header-shell";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { navLinks } from "./nav-links";
@@ -8,7 +9,7 @@ import { NotificationBell } from "./notification-bell";
 
 export function Header({ signedIn, isAdmin }: { signedIn: boolean; isAdmin: boolean }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur-md">
+    <HeaderShell className="z-40 border-b border-line bg-cream/90 backdrop-blur-md">
       <div className="container-wide grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-[4.5rem]">
         <nav aria-label="Main" className="flex items-center gap-7">
           <MobileMenu isAdmin={isAdmin} />
@@ -34,6 +35,6 @@ export function Header({ signedIn, isAdmin }: { signedIn: boolean; isAdmin: bool
           <BagButton />
         </div>
       </div>
-    </header>
+    </HeaderShell>
   );
 }
