@@ -95,7 +95,7 @@ export default async function HomePage() {
             <SectionHeading eyebrow="From Rs 4,000" title="New arrivals" href="/shop" linkLabel="Shop all" />
           </Reveal>
           {arrivals.length ? (
-            <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6">
+            <div className="grid grid-cols-1 gap-x-4 gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6">
               {arrivals.map((item, i) => (
                 <Reveal key={item.product.id} delay={(i % 4) * 0.06}>
                   <ProductCard item={item} />

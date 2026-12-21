@@ -42,7 +42,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
             </Suspense>
           </div>
           {items.length ? (
-            <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-6">
+            <div className="grid grid-cols-1 gap-x-4 gap-y-12 sm:grid-cols-2 md:grid-cols-3 md:gap-x-6">
               {items.map((item, i) => (
                 <ProductCard key={item.product.id} item={item} priority={i < 4} />
               ))}

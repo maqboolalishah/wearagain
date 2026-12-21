@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Countdown, usePhase } from "@/components/auction/countdown";
 import { ProductImage } from "@/components/product-image";
 import type { ShopItem } from "@/lib/data/source";
@@ -30,15 +30,48 @@ function useTilt() {
   return { ref, onPointerMove: onMove, onPointerLeave: onLeave };
 }
 
+// On phones (one card per row) the card crossing the middle of the viewport gets the frame,
+// so the pair in focus is highlighted as you scroll.
+function useInFocus() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const mobile = matchMedia("(max-width: 639px)");
+    let io: IntersectionObserver | null = null;
+    function setup() {
+      io?.disconnect();
+      io = null;
+      setActive(false);
+      if (!mobile.matches) return;
+      io = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { rootMargin: "-50% 0px -50% 0px" });
+      io.observe(el!);
+    }
+    setup();
+    mobile.addEventListener("change", setup);
+    return () => {
+      mobile.removeEventListener("change", setup);
+      io?.disconnect();
+    };
+  }, []);
+  return { ref, active };
+}
+
 export function ProductCard({ item, priority = false }: { item: ShopItem; priority?: boolean }) {
   const { product: p, auction } = item;
   const { money } = useStore();
   const tilt = useTilt();
+  const { ref: focusRef, active } = useInFocus();
   const sold = p.status === "sold" || p.status === "reserved";
 
   return (
     // The frame lives on the wrapper so the heart (a sibling of the link, not inside it) sits within it.
-    <div className="group relative outline outline-transparent outline-offset-0 transition-[outline-offset,outline-color] duration-500 ease-calm hover:outline-offset-2 hover:outline-ember has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ember">
+    <div
+      ref={focusRef}
+      data-active={active || undefined}
+      className="group relative outline outline-transparent outline-offset-0 transition-[outline-offset,outline-color] duration-500 ease-calm hover:outline-offset-2 hover:outline-ember has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ember data-[active]:outline-offset-2 data-[active]:outline-ember"
+    >
       <Link href={`/shop/${p.slug}`} className="block [perspective:1000px] focus-visible:outline-none">
         <div
           {...tilt}
@@ -47,7 +80,7 @@ export function ProductCard({ item, priority = false }: { item: ShopItem; priori
           <ProductImage
             src={p.images[0]?.src}
             alt={p.images[0]?.alt ?? `${p.brand} ${p.model}`}
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
             priority={priority}
             className="transition-transform duration-700 ease-calm group-hover:scale-[1.03]"
           />
