@@ -9,6 +9,9 @@ import { ProductCard } from "@/components/store/product-card";
 import { TrustRow } from "@/components/store/trust-row";
 import { WatchButton } from "@/components/store/watch-button";
 import { Badge } from "@/components/ui/badge";
+import { glassClear } from "@/components/ui/glass";
+import { GlassBackdrop } from "@/components/ui/glass-backdrop";
+import { GlassCard } from "@/components/ui/glass-card";
 import { isCloudinaryId } from "@/components/product-image";
 import { config } from "@/lib/config";
 import { data } from "@/lib/data";
@@ -50,18 +53,24 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
   return (
     <>
+      <GlassBackdrop />
       <ProductJsonLd product={p} price={auction ? (auction.currentPrice ?? auction.startPrice) : (p.price ?? 0)} currency={settings.currency} />
       <div className="container-wide py-8 md:py-12">
-        <nav aria-label="Breadcrumb" className="mb-8 text-xs text-ink-soft">
+        <nav aria-label="Breadcrumb" className={`mb-8 inline-flex items-center px-4 py-2 text-xs text-ink-soft ${glassClear}`}>
           <Link href="/shop" className="hover:text-ink">
             Shop
           </Link>
-          <span className="mx-2">/</span>
+          <span className="mx-2 text-mute">/</span>
           <span>{p.brand}</span>
+          <span className="mx-2 text-mute">/</span>
+          <span className="text-ink">{p.model}</span>
         </nav>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
-          <Gallery images={p.images} title={`${title} ${p.colorway}`} />
-          <div className="flex flex-col gap-8 lg:sticky lg:top-28 lg:self-start">
+          {/* Desktop: the photos hold still while the details scroll in their own panel beside them. */}
+          <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+            <Gallery images={p.images} title={`${title} ${p.colorway}`} />
+          </div>
+          <div className="flex min-w-0 flex-col gap-8 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:-ml-6 lg:overflow-y-auto lg:overscroll-contain lg:pb-16 lg:pl-6 lg:pr-6 lg:[mask-image:linear-gradient(to_bottom,black_calc(100%-4rem),transparent)] lg:[scrollbar-color:rgb(17_17_17/0.18)_transparent] lg:[scrollbar-width:thin]">
             <div>
               <p className="label text-ember">{p.brand}</p>
               <h1 className="mt-3 text-4xl leading-tight md:text-5xl">{p.model}</h1>
@@ -75,18 +84,24 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
               </div>
             </div>
 
-            <dl className="grid grid-cols-3 border-y border-line text-center">
-              {[
-                ["EU", p.sizeEu],
-                ["UK", p.sizeUk],
-                ["US", p.sizeUs],
-              ].map(([k, v]) => (
-                <div key={k} className="border-l border-line py-4 first:border-0">
-                  <dt className="label">{k}</dt>
-                  <dd className="mt-1 text-2xl">{v}</dd>
-                </div>
-              ))}
-            </dl>
+            <div>
+              {/* Short burnt-orange dashes sit between the sizes. */}
+              <dl className="flex items-center gap-12">
+                {[
+                  ["EU", p.sizeEu],
+                  ["UK", p.sizeUk],
+                  ["US", p.sizeUs],
+                ].map(([k, v]) => (
+                  <div
+                    key={k}
+                    className="relative py-4 [&+&]:before:absolute [&+&]:before:-left-[2.125rem] [&+&]:before:top-1/2 [&+&]:before:h-0.5 [&+&]:before:w-5 [&+&]:before:bg-ember"
+                  >
+                    <dt className="label">{k}</dt>
+                    <dd className="mt-1 text-2xl">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
             {auctionState ? (
               <BidPanel
@@ -104,7 +119,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
             <WatchButton productId={p.id} />
 
-            <div className="divide-y divide-line border-y border-line">
+            <div className="flex flex-col gap-2">
               <Detail title="Condition report" open>
                 <p className="font-medium text-ink">
                   {CONDITIONS[p.condition].label}. <span className="font-normal">{CONDITIONS[p.condition].note}</span>
@@ -123,20 +138,22 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
                 <Link href="/shipping-returns" className="underline underline-offset-4">Details</Link>
               </Detail>
             </div>
-            <TrustRow compact />
+            <GlassCard className="-mx-5 p-5">
+              <TrustRow compact />
+            </GlassCard>
           </div>
         </div>
       </div>
 
       {related.length ? (
-        <section className="border-t border-line bg-paper py-16 md:py-24" aria-labelledby="related">
+        <section className="border-t border-ink/10 py-16 md:py-24" aria-labelledby="related">
           <div className="container-wide">
             <h2 id="related" className="mb-10 text-4xl">
               You may also like
             </h2>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4 md:gap-x-6">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 md:grid-cols-4 md:gap-x-6">
               {related.map((r) => (
-                <ProductCard key={r.product.id} item={r} />
+                <ProductCard key={r.product.id} item={r} glass />
               ))}
             </div>
           </div>
@@ -148,15 +165,20 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
 function Detail({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
   return (
-    <details className="group py-4" open={open}>
-      <summary className="label flex cursor-pointer list-none items-center justify-between text-ink [&::-webkit-details-marker]:hidden">
-        {title}
-        <span className="text-base transition-transform duration-300 group-open:rotate-45" aria-hidden>
-          +
-        </span>
-      </summary>
-      <div className="pt-3 text-sm leading-relaxed text-ink-soft">{children}</div>
-    </details>
+    <GlassCard className="-mx-5 px-5">
+      <details className="group py-5" open={open}>
+        <summary className="label flex cursor-pointer list-none items-center justify-between text-ink [&::-webkit-details-marker]:hidden">
+          {title}
+          <span
+            className="grid size-7 place-items-center rounded-full border border-white/50 bg-white/30 text-base leading-none transition-all duration-500 ease-calm group-open:rotate-45 group-open:border-ink group-open:bg-ink group-open:text-cream"
+            aria-hidden
+          >
+            +
+          </span>
+        </summary>
+        <div className="pt-3 text-sm leading-relaxed text-ink-soft">{children}</div>
+      </details>
+    </GlassCard>
   );
 }
 
@@ -178,5 +200,12 @@ function ProductJsonLd({ product: p, price, currency }: { product: Product; pric
       availability: p.status === "live" ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
     },
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json).replace(/</g, "\\u003c") }} />;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(json).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
 }

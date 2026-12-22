@@ -2,6 +2,7 @@
 
 import { useBag } from "@/lib/bag";
 import { Button } from "@/components/ui/button";
+import { GlassCard } from "@/components/ui/glass-card";
 import { useStore } from "./store-provider";
 
 export function BuyBox({ productId, price, available }: { productId: string; price: number; available: boolean }) {
@@ -10,14 +11,14 @@ export function BuyBox({ productId, price, available }: { productId: string; pri
   const inBag = ids.includes(productId);
 
   return (
-    <div className="border border-line px-6 py-6">
+    <GlassCard className="-mx-5 p-5">
       <p className="label">Price</p>
       <p className="mt-2 text-5xl leading-none">{money(price)}</p>
       <p className="mt-3 text-sm text-ink-soft">One pair only. Authenticated and ready to ship.</p>
       {available ? (
         <Button
           size="lg"
-          className="mt-6 w-full"
+          className="mt-6 w-full hover:bg-ember!"
           onClick={() => {
             add(productId);
             setBagOpen(true);
@@ -30,6 +31,6 @@ export function BuyBox({ productId, price, available }: { productId: string; pri
           Sold
         </Button>
       )}
-    </div>
+    </GlassCard>
   );
 }

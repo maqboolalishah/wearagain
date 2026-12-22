@@ -9,12 +9,15 @@ export function DialogBase({
   onClose,
   title,
   className,
+  surface = "bg-cream",
   children,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   className: string;
+  /** Background of the panel; frosted variants pass a translucent fill plus backdrop blur. */
+  surface?: string;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -32,9 +35,9 @@ export function DialogBase({
       aria-label={title}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className={`bg-cream text-ink backdrop:bg-ink/30 backdrop:backdrop-blur-[2px] ${className}`}
+      className={`${surface} text-ink backdrop:bg-ink/30 backdrop:backdrop-blur-[2px] ${className}`}
     >
-      <div className="flex items-center justify-between border-b border-line px-6 py-5">
+      <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5">
         <h2 className="text-2xl">{title}</h2>
         <button type="button" onClick={onClose} className="-mr-2 p-2 text-ink-soft hover:text-ink" aria-label="Close">
           <X className="size-5" strokeWidth={1.25} />

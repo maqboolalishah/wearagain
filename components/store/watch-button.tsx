@@ -1,6 +1,7 @@
 "use client";
 
 import { Heart } from "lucide-react";
+import { GlassCard } from "@/components/ui/glass-card";
 import { useStore } from "./store-provider";
 
 export function WatchButton({ productId }: { productId: string }) {
@@ -8,15 +9,17 @@ export function WatchButton({ productId }: { productId: string }) {
   const watching = isWatched(productId);
 
   return (
-    <button
-      type="button"
-      aria-pressed={watching}
-      onClick={() => toggleWatched(productId)}
-      className="label flex items-center gap-2 text-ink transition-colors hover:text-ember"
-    >
-      <Heart className={`size-4 ${watching ? "fill-ember text-ember" : ""}`} strokeWidth={1.25} />
-      {watching ? "On your watchlist" : "Add to watchlist"}
-    </button>
+    <GlassCard className="-mx-5">
+      <button
+        type="button"
+        aria-pressed={watching}
+        onClick={() => toggleWatched(productId)}
+        className="label flex h-12 w-full items-center gap-2 px-5 text-ink transition-colors duration-300 ease-calm hover:bg-white/40 hover:text-ember"
+      >
+        <Heart className={`size-4 ${watching ? "fill-ember text-ember" : ""}`} strokeWidth={1.25} />
+        {watching ? "On your watchlist" : "Add to watchlist"}
+      </button>
+    </GlassCard>
   );
 }
 

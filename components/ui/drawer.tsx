@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { DialogBase } from "./dialog-base";
 
-export function Drawer(props: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+export function Drawer(props: { open: boolean; onClose: () => void; title: string; surface?: string; children: ReactNode }) {
   return (
     <DialogBase
       {...props}

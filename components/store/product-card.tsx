@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Countdown, usePhase } from "@/components/auction/countdown";
 import { ProductImage } from "@/components/product-image";
+import { glass } from "@/components/ui/glass";
 import type { ShopItem } from "@/lib/data/source";
 import { CONDITIONS } from "@/lib/types";
 import { useStore } from "./store-provider";
@@ -58,7 +59,8 @@ function useInFocus() {
   return { ref, active };
 }
 
-export function ProductCard({ item, priority = false }: { item: ShopItem; priority?: boolean }) {
+// `glass` sets the card on the shop's frosted surface (the same glass as the shop toolbar); elsewhere it sits on paper.
+export function ProductCard({ item, priority = false, glass: frosted = false }: { item: ShopItem; priority?: boolean; glass?: boolean }) {
   const { product: p, auction } = item;
   const { money } = useStore();
   const tilt = useTilt();
@@ -70,12 +72,12 @@ export function ProductCard({ item, priority = false }: { item: ShopItem; priori
     <div
       ref={focusRef}
       data-active={active || undefined}
-      className="group relative outline outline-transparent outline-offset-0 transition-[outline-offset,outline-color] duration-1000 ease-calm hover:outline-offset-2 hover:outline-ember has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ember data-[active]:outline-offset-2 data-[active]:outline-ember"
+      className={`group relative ${frosted ? glass : ""} outline outline-transparent outline-offset-0 transition-[outline-offset,outline-color] duration-1000 ease-calm hover:outline-offset-2 hover:outline-ember has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ember data-[active]:outline-offset-2 data-[active]:outline-ember`}
     >
       <Link href={`/shop/${p.slug}`} className="block [perspective:1000px] focus-visible:outline-none">
         <div
           {...tilt}
-          className="relative aspect-[4/5] overflow-hidden bg-paper outline outline-line transition-transform duration-500 ease-calm [transform:rotateX(var(--rx,0))_rotateY(var(--ry,0))]"
+          className={`relative aspect-[4/5] overflow-hidden ${frosted ? "bg-white/30" : "bg-paper outline outline-line"} transition-transform duration-500 ease-calm [transform:rotateX(var(--rx,0))_rotateY(var(--ry,0))]`}
         >
           {/* At rest the photo sits 2rem in from the top and sides (flush at the bottom).
               When the card is framed (hover, keyboard focus, or in focus on phones) it grows to fill the box. */}
