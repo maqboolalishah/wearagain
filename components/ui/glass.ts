@@ -13,3 +13,10 @@ export const glassFlat = "border border-white/40 bg-white/20 backdrop-blur-lg";
 // The product page's cards: fully see-through with no visible edge. The border stays (transparent)
 // so a card can still light up burnt orange when clicked, without shifting its contents.
 export const glassClear = "border border-transparent bg-transparent";
+
+// The product page's panels: soft rounded glass, mostly see-through, so the page and photo show behind each block.
+export const glassPanel =
+  "rounded-2xl border border-white/50 bg-white/25 shadow-[0_24px_48px_-32px_rgb(17_17_17/0.18),inset_0_1px_0_rgb(255_255_255/0.5)] backdrop-blur-lg lg:in-data-[tone=dark]:border-white/15 lg:in-data-[tone=dark]:bg-black/25";
+
+// A lighter glass than glassPanel: a faint tint and edge, a soft blur and no shadow.
+export const glassSoft = "rounded-2xl border border-white/40 bg-white/15 backdrop-blur-sm";

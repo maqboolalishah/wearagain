@@ -4,12 +4,12 @@ import { useRef, useState, type ReactNode } from "react";
 import { ProductImage } from "@/components/product-image";
 
 const LENS = 200; // px, lens diameter
-const ZOOM = 2;
+const ZOOM = 1.5;
 
 // A magnifying glass that follows the mouse over a photo. The lens holds a second, larger copy of the
-// same image, shifted so the point under the cursor sits in its centre. Mouse only: touch keeps the tap-to-zoom.
+// same image, shifted so the point under the cursor sits in its centre. Mouse only.
 // Position is written straight to CSS variables, so moving the lens never re-renders React.
-export function Loupe({ src, children }: { src: string | undefined; children: ReactNode }) {
+export function Loupe({ src, children }: { src: string | undefined; children?: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const [armed, setArmed] = useState(false); // load the large image only once someone hovers
   const [on, setOn] = useState(false);
